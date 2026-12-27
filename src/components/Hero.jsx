@@ -7,12 +7,16 @@ export default function Hero() {
   return (
     <section className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div className="lg:col-span-6 space-y-6">
-        <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-gray-900">
+        <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-gray-900 dark:text-white transition-colors">
           Hey there,
           <br />I am{" "}
-          <span className="text-indigo-950">{personalData.name}.</span>
+          <span className="text-indigo-950 dark:text-pink-400">
+            {personalData.name}.
+          </span>
           <br />I{" "}
-          <span className="text-teal-600">{personalData.roleTitle}</span>
+          <span className="text-teal-600 dark:text-teal-400">
+            {personalData.roleTitle}
+          </span>
         </h1>
 
         <div className="flex items-center space-x-5">
@@ -20,7 +24,7 @@ export default function Hero() {
             href={personalData.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="text-blue-600 hover:scale-110 transition"
+            className="text-blue-600 dark:text-blue-400 hover:scale-110 transition"
           >
             <LinkedinIcon size={26} />
           </a>
@@ -28,7 +32,7 @@ export default function Hero() {
             href={personalData.github}
             target="_blank"
             rel="noreferrer"
-            className="text-gray-900 hover:scale-110 transition"
+            className="text-gray-900 dark:text-white hover:scale-110 transition"
           >
             <GithubIcon size={26} />
           </a>
@@ -44,7 +48,7 @@ export default function Hero() {
             href={personalData.twitter}
             target="_blank"
             rel="noreferrer"
-            className="text-gray-800 hover:scale-110 transition"
+            className="text-gray-800 dark:text-gray-200 hover:scale-110 transition"
           >
             <TwitterIcon size={24} />
           </a>
@@ -53,13 +57,13 @@ export default function Hero() {
         <div className="flex flex-wrap gap-4 pt-2">
           <a
             href="#contact"
-            className="px-6 py-3 rounded-full bg-indigo-950 text-white text-sm font-semibold tracking-wide hover:bg-indigo-900 transition flex items-center gap-2"
+            className="px-6 py-3 rounded-full bg-indigo-950 hover:bg-indigo-900 dark:bg-pink-600 dark:hover:bg-pink-700 text-white text-sm font-semibold tracking-wide transition flex items-center gap-2"
           >
             CONTACT ME <UserCheck size={16} />
           </a>
           <a
             href={personalData.resumeLink}
-            className="px-6 py-3 rounded-full bg-teal-600 text-white text-sm font-semibold tracking-wide hover:bg-teal-700 transition flex items-center gap-2"
+            className="px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold tracking-wide transition flex items-center gap-2"
           >
             GET RESUME <Download size={16} />
           </a>

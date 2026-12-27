@@ -1,3 +1,5 @@
+import profileImg from "../assets/sajid_pic.jpg";
+
 export const personalData = {
   name: "SAJID AKHTAR",
   roleTitle: "Turn Ideas into Code.",
@@ -5,8 +7,8 @@ export const personalData = {
   location: "Patna, Bihar, India (Open to relocation)",
   github: "https://github.com/syntax990",
   linkedin: "https://www.linkedin.com/in/sajid-akhtar350/",
-  resumeLink: "/resume.pdf",
-  profileImage: "/sajid_pic.jpeg",
+  resumeLink: "${import.meta.env.BASE_URL}/Sajid_Akhtar_Resume.pdf",
+  profileImage: profileImg,
 
   aboutParagraphs: [
     "Hey there, I'm Sajid Akhtar! I'm that developer who gets unreasonably excited about clean code and stays up late building reliable web applications. When not chasing the perfect solution, I'm probably exploring new frameworks or cloud tools.",

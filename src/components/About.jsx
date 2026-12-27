@@ -8,16 +8,19 @@ export default function About() {
         <span className="bg-[#2c2c34] text-white text-xs font-semibold tracking-widest uppercase px-3 py-4 rounded-md vertical-label">
           ABOUT ME
         </span>
-        <span className="w-[2px] h-28 bg-[#2c2c34]"></span>
+        <span className="w-[2px] h-28 bg-[#2c2c34] dark:bg-gray-600"></span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pr-0 lg:pr-12">
         <div className="lg:col-span-7 space-y-4">
-          <h2 className="text-teal-600 font-bold tracking-wider uppercase text-lg">
+          <h2 className="text-teal-600 dark:text-teal-400 font-bold tracking-wider uppercase text-lg">
             WHO AM I?
           </h2>
           {personalData.aboutParagraphs.map((para, index) => (
-            <p key={index} className="text-gray-700 leading-relaxed text-base">
+            <p
+              key={index}
+              className="text-gray-700 dark:text-gray-300 leading-relaxed text-base transition-colors"
+            >
               {para}
             </p>
           ))}

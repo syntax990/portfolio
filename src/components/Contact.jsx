@@ -4,11 +4,7 @@ import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
 import { personalData } from "../data/portfolioData";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle"); // "idle" | "sending" | "success" | "error"
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -18,7 +14,7 @@ export default function Contact() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("https://web3forms.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -42,9 +38,7 @@ export default function Contact() {
         setTimeout(() => setStatus("idle"), 5000);
       } else {
         setStatus("error");
-        setErrorMessage(
-          result.message || "Submission failed. Please try again.",
-        );
+        setErrorMessage(result.message || "Submission failed. Please try again.");
       }
     } catch {
       setStatus("error");
@@ -58,10 +52,10 @@ export default function Contact() {
         <span className="bg-[#2c2c34] text-white text-xs font-semibold tracking-widest uppercase px-3 py-4 rounded-md vertical-label">
           CONTACT
         </span>
-        <span className="w-[2px] h-28 bg-[#2c2c34]"></span>
+        <span className="w-[2px] h-28 bg-[#2c2c34] dark:bg-gray-600"></span>
       </div>
 
-      <h2 className="text-xl font-extrabold text-gray-900 uppercase mb-6">
+      <h2 className="text-xl font-extrabold text-gray-900 dark:text-white uppercase mb-6 transition-colors">
         CONTACT ME
       </h2>
 
@@ -71,9 +65,7 @@ export default function Contact() {
           className="lg:col-span-6 bg-[#2c2c34] p-8 rounded-xl shadow-xl space-y-5 text-white"
         >
           <p className="text-sm text-gray-300 leading-relaxed">
-            If you have any questions or concerns, please don't hesitate to
-            contact me. I am open to any work opportunities that align with my
-            skills and interests.
+            If you have any questions or concerns, please don't hesitate to contact me. I am open to any work opportunities that align with my skills and interests.
           </p>
 
           <div>
@@ -83,9 +75,7 @@ export default function Contact() {
               name="name"
               required
               value={formData.name}
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               className="w-full rounded-md bg-white text-gray-900 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
@@ -97,25 +87,19 @@ export default function Contact() {
               name="email"
               required
               value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className="w-full rounded-md bg-white text-gray-900 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1.5">
-              Message: *
-            </label>
+            <label className="block text-sm font-medium mb-1.5">Message: *</label>
             <textarea
               rows="4"
               name="message"
               required
               value={formData.message}
-              onChange={(e) =>
-                setFormData({ ...formData, message: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               className="w-full rounded-md bg-white text-gray-900 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
@@ -149,7 +133,7 @@ export default function Contact() {
             <span className="w-11 h-11 rounded-full bg-[#3f3f46] text-white flex items-center justify-center shrink-0">
               <Mail size={20} />
             </span>
-            <span className="text-lg font-bold text-teal-600 break-all">
+            <span className="text-lg font-bold text-teal-600 dark:text-teal-400 break-all">
               {personalData.email}
             </span>
           </div>
@@ -158,7 +142,7 @@ export default function Contact() {
             <span className="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0">
               <MapPin size={20} />
             </span>
-            <span className="text-lg font-bold text-teal-600">
+            <span className="text-lg font-bold text-teal-600 dark:text-teal-400">
               {personalData.location}
             </span>
           </div>
@@ -168,7 +152,7 @@ export default function Contact() {
               href={personalData.github}
               target="_blank"
               rel="noreferrer"
-              className="w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center hover:scale-110 transition"
+              className="w-12 h-12 rounded-full bg-gray-900 dark:bg-gray-800 text-white flex items-center justify-center hover:scale-110 transition"
             >
               <GithubIcon size={22} />
             </a>
